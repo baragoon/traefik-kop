@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.23.6](https://github.com/baragoon/traefik-kop/compare/v0.23.5...v0.23.6) (2026-12-05)
+
+
+### Bug Fixes
+
+* **deps:** update golang.org/x/exp digest to 7693177 ([#143](https://github.com/baragoon/traefik-kop/issues/143)) ([ade20f4](https://github.com/baragoon/traefik-kop/commit/ade20f4856270db47ba4c53756b73fca4d2f649e))
+
 ## [0.23.5](https://github.com/baragoon/traefik-kop/compare/v0.23.4...v0.23.5) (2026-11-28)
 
 
