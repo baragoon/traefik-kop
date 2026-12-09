@@ -2,7 +2,7 @@ version: '3'
 
 services:
   traefik-kop:
-    image: ghcr.io/baragoon/traefik-kop:0.23.5@sha256:59267a2d86b797c00daedd8ea261723cd32407831037d30b9e3c405e6b0aeb5d
+    image: ghcr.io/baragoon/traefik-kop:0.23.6@sha256:ed97204f58cb849e7b4efac25a6fce9b060bc77d2c050c7cc9a3658946d88177
     restart: unless-stopped
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
