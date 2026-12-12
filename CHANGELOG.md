@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.23.8](https://github.com/baragoon/traefik-kop/compare/v0.23.7...v0.23.8) (2026-12-12)
+
+
+### Bug Fixes
+
+* prevent duplicate release publishing ([#167](https://github.com/baragoon/traefik-kop/issues/167)) ([e7658f7](https://github.com/baragoon/traefik-kop/commit/e7658f7b58fd27bea11d297f051041153e6ee920))
+
 ## [0.23.7](https://github.com/baragoon/traefik-kop/compare/v0.23.6...v0.23.7) (2026-12-12)
 
 
