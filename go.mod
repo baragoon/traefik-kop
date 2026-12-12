@@ -13,7 +13,7 @@ require (
 	github.com/docker/cli v29.10.2+incompatible
 	github.com/gofiber/fiber/v3 v3.7.0
 	github.com/moby/moby/api v1.57.1
-	github.com/moby/moby/client v0.6.3
+	github.com/moby/moby/client v0.6.4
 	github.com/redis/go-redis/v9 v9.24.1
 	github.com/rs/zerolog v1.35.1
 	github.com/sirupsen/logrus v1.10.2
