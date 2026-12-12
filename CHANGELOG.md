@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.23.7](https://github.com/baragoon/traefik-kop/compare/v0.23.6...v0.23.7) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** update golang.org/x/exp digest to 2c960c7 ([#156](https://github.com/baragoon/traefik-kop/issues/156)) ([27bbf73](https://github.com/baragoon/traefik-kop/commit/27bbf73ee1bb1d3178f71ee83cff11b0b52e3c2a))
+* **deps:** update module github.com/docker/cli to v29.10.2+incompatible ([#161](https://github.com/baragoon/traefik-kop/issues/161)) ([bad2092](https://github.com/baragoon/traefik-kop/commit/bad20923bd38ac3ad625df51a687d44a5498497f))
+* **deps:** update module github.com/moby/moby/api to v1.57.1 ([#157](https://github.com/baragoon/traefik-kop/issues/157)) ([f91eadb](https://github.com/baragoon/traefik-kop/commit/f91eadba26f4c1c6ba4531d22f21ab033ca7af0b))
+* **deps:** update module github.com/moby/moby/client to v0.6.4 ([#162](https://github.com/baragoon/traefik-kop/issues/162)) ([3cd2eaa](https://github.com/baragoon/traefik-kop/commit/3cd2eaa6c6fed70e6e28e2b5eaad391daa3db4ff))
+* **deps:** update module github.com/traefik/traefik/v3 to v3.8.2 ([#163](https://github.com/baragoon/traefik-kop/issues/163)) ([87003d0](https://github.com/baragoon/traefik-kop/commit/87003d0e4b21b266560dfb24d743ffdf61f7d79d))
+* **deps:** update module github.com/urfave/cli/v3 to v3.15.0 ([#164](https://github.com/baragoon/traefik-kop/issues/164)) ([e213345](https://github.com/baragoon/traefik-kop/commit/e213345db70c0043925c7dab4d9a15045e5c79e6))
+
 ## [0.23.6](https://github.com/baragoon/traefik-kop/compare/v0.23.5...v0.23.6) (2026-12-08)
 
 
