@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.23.9](https://github.com/baragoon/traefik-kop/compare/v0.23.8...v0.23.9) (2026-12-19)
+
+
+### Bug Fixes
+
+* **deps:** update golang.org/x/exp digest to d2ce13e ([#172](https://github.com/baragoon/traefik-kop/issues/172)) ([9e93ede](https://github.com/baragoon/traefik-kop/commit/9e93ede3ea32dcb553c5b646fa304c4138d892bf))
+* **deps:** update module github.com/gofiber/fiber/v3 to v3.8.0 ([#173](https://github.com/baragoon/traefik-kop/issues/173)) ([20edb3f](https://github.com/baragoon/traefik-kop/commit/20edb3fd0334360d0c7c56a9aa216ba9c8e43acf))
+* **deps:** update module github.com/traefik/traefik/v3 to v3.8.3 ([#176](https://github.com/baragoon/traefik-kop/issues/176)) ([6368bc7](https://github.com/baragoon/traefik-kop/commit/6368bc74e8f80cb8d2c35ba29dc07eeea35d70d2))
+* **deps:** update module github.com/urfave/cli/v3 to v3.16.0 ([#169](https://github.com/baragoon/traefik-kop/issues/169)) ([560ce95](https://github.com/baragoon/traefik-kop/commit/560ce954e1e3516cbe1dcdf3dc09c4f92c0f0b47))
+
 ## [0.23.8](https://github.com/baragoon/traefik-kop/compare/v0.23.7...v0.23.8) (2026-12-12)
 
 
