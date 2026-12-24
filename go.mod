@@ -20,7 +20,7 @@ require (
 	github.com/stretchr/testify v1.12.1
 	github.com/traefik/paerser v0.2.3
 	github.com/traefik/traefik/v3 v3.8.3
-	github.com/urfave/cli/v3 v3.16.0
+	github.com/urfave/cli/v3 v3.16.3
 	golang.org/x/exp v0.0.0-20261218190411-d2ce13eaf1d9
 	gopkg.in/yaml.v3 v3.0.1
 )
