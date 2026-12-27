@@ -70,7 +70,7 @@ Run `traefik-kop` on your other nodes via docker-compose:
 ```yaml
 services:
   traefik-kop:
-    image: ghcr.io/baragoon/traefik-kop:0.23.9 # x-release-please-version
+    image: ghcr.io/baragoon/traefik-kop:0.23.10 # x-release-please-version
     restart: unless-stopped
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
@@ -267,7 +267,7 @@ configure `kop` with a namespace:
 ```yaml
 services:
   traefik-kop:
-    image: ghcr.io/baragoon/traefik-kop:0.23.9 # x-release-please-version
+    image: ghcr.io/baragoon/traefik-kop:0.23.10 # x-release-please-version
     restart: unless-stopped
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
@@ -333,7 +333,7 @@ becomes
 ```yaml
 services:
   traefik-kop:
-    image: ghcr.io/baragoon/traefik-kop:0.23.9 # x-release-please-version
+    image: ghcr.io/baragoon/traefik-kop:0.23.10 # x-release-please-version
     restart: unless-stopped
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
@@ -387,7 +387,7 @@ For example:
 ```yaml
 services:
   traefik-kop:
-    image: ghcr.io/baragoon/traefik-kop:0.23.9 # x-release-please-version
+    image: ghcr.io/baragoon/traefik-kop:0.23.10 # x-release-please-version
     restart: unless-stopped
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
@@ -410,7 +410,7 @@ always writes to the current master, even after a failover.
 ```yaml
 services:
   traefik-kop:
-    image: ghcr.io/baragoon/traefik-kop:0.23.9 # x-release-please-version
+    image: ghcr.io/baragoon/traefik-kop:0.23.10 # x-release-please-version
     restart: unless-stopped
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
