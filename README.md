@@ -57,7 +57,6 @@ providers:
   docker:
     watch: true
     endpoint: unix:///var/run/docker.sock
-    swarmModeRefreshSeconds: 15s
     exposedByDefault: false
   redis:
     endpoints:
@@ -71,7 +70,7 @@ Run `traefik-kop` on your other nodes via docker-compose:
 ```yaml
 services:
   traefik-kop:
-    image: ghcr.io/baragoon/traefik-kop:0.23.9
+    image: ghcr.io/baragoon/traefik-kop:0.23.9 # x-release-please-version
     restart: unless-stopped
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
@@ -99,7 +98,7 @@ services:
       - "traefik.http.routers.nginx.rule=Host(`nginx-on-docker2.example.com`)"
       - "traefik.http.routers.nginx.tls=true"
       - "traefik.http.routers.nginx.tls.certresolver=default"
-      # [opptional] explicitly set the port binding for this service.
+      # [optional] explicitly set the port binding for this service.
       # See 'service port binding' in the configuration section for more.
       - "traefik.http.services.nginx.loadbalancer.server.scheme=http"
       - "traefik.http.services.nginx.loadbalancer.server.port=8088"
@@ -175,7 +174,7 @@ environment variable, for example `--bind-interface eth0`. This is used when
 `--bind-ip` is not provided. If the interface has multiple addresses, the first
 non-loopback IPv4 address is selected.
 
-This option requires that the container be run with  `network_mode: host` so that the interface is visible to the container.
+This option requires that the container be run with `network_mode: host` so that the interface is visible to the container.
 
 ### traefik-kop service labels
 
@@ -217,7 +216,7 @@ merging of load balancers by adding the following label to your container:
 
 - `kop.merge-lbs=true`
 
-When set, kop will check in redis for an existing definition and, if found, append it's service
+When set, kop will check in redis for an existing definition and, if found, append its service
 address to the ones already present.
 
 This setting is off by default as there are some cases where it could cause an issue, such as if
@@ -262,13 +261,13 @@ so that traefik can reach it over the network.
 
 ## Namespaces
 
-traefik-kop has the ability to target containers via namespaces(s). Simply
+traefik-kop has the ability to target containers via namespace(s). Simply
 configure `kop` with a namespace:
 
 ```yaml
 services:
   traefik-kop:
-    image: ghcr.io/baragoon/traefik-kop:0.23.9
+    image: ghcr.io/baragoon/traefik-kop:0.23.9 # x-release-please-version
     restart: unless-stopped
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
@@ -317,7 +316,7 @@ services:
 
 An alternative method of namespacing is to add a custom prefix for your traefik-related labels. This
 works as an *inclusion* filter for `traefik-kop` and an *exclusion* filter for `traefik`. This can
-be useful in a scenario here you are running both `traefik` and `traefik-kop` side-by-side on the
+be useful in a scenario where you are running both `traefik` and `traefik-kop` side-by-side on the
 same host.
 
 ```yaml
@@ -334,7 +333,7 @@ becomes
 ```yaml
 services:
   traefik-kop:
-    image: ghcr.io/baragoon/traefik-kop:0.23.9
+    image: ghcr.io/baragoon/traefik-kop:0.23.9 # x-release-please-version
     restart: unless-stopped
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
@@ -369,17 +368,11 @@ The default interval of 60 seconds should be light so as not to cause any
 issues, however it can be adjusted as needed via the `KOP_POLL_INTERVAL` env var
 or set to 0 to disable it completely.
 
-<!-- coderabbit-ai-generated:v1 -->
-
-<!-- coderabbit-ai-generated-section:v1:784880e835d5bca28967d582f6affc3857f12b5b26fc2bc5d5fab49e2bb66b88 -->
-
 When `REDIS_TTL` is enabled, this polling interval also refreshes the TTL of the
 cached Redis configuration. Keep `KOP_POLL_INTERVAL` shorter than `REDIS_TTL`;
 setting the poll interval to 0 disables periodic TTL refresh. Redis keys expire
 after `REDIS_TTL` only if no further configuration update occurs; each update
 stores the configuration again and resets the TTL.
-
-<!-- /coderabbit-ai-generated:v1 -->
 
 ### Traefik Docker Provider Config
 
@@ -394,7 +387,7 @@ For example:
 ```yaml
 services:
   traefik-kop:
-    image: ghcr.io/baragoon/traefik-kop:0.23.9
+    image: ghcr.io/baragoon/traefik-kop:0.23.9 # x-release-please-version
     restart: unless-stopped
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
@@ -417,7 +410,7 @@ always writes to the current master, even after a failover.
 ```yaml
 services:
   traefik-kop:
-    image: ghcr.io/baragoon/traefik-kop:0.23.9
+    image: ghcr.io/baragoon/traefik-kop:0.23.9 # x-release-please-version
     restart: unless-stopped
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
@@ -447,24 +440,10 @@ path. Integration containers and their network are removed when the test ends.
 
 ## Releasing
 
-To release a new version, simply push a new tag to github.
-
-```sh
-git push
-git tag -a v0.11.0
-git push --tags
-```
-
-To update the changelog:
-
-```sh
-make update-changelog
-# or (replace tag below)
-docker run -it --rm -v "$(pwd)":/usr/local/src/your-app \
-  githubchangeloggenerator/github-changelog-generator \
-  -u baragoon -p traefik-kop --output "" \
-  --since-tag v0.10.1
-```
+Releases are managed by [release-please](https://github.com/googleapis/release-please).
+Merge [Conventional Commits](https://www.conventionalcommits.org/) into `main`,
+then merge the release PR. This updates the changelog, tags the release, and
+builds and publishes the images.
 
 ## License
 
