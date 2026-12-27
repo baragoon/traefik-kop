@@ -67,19 +67,21 @@ providers:
 
 Run `traefik-kop` on your other nodes via docker-compose:
 
+<!-- x-release-please-start-version -->
 ```yaml
 services:
   traefik-kop:
-    image: ghcr.io/baragoon/traefik-kop:0.23.10 # x-release-please-version
+    image: ghcr.io/baragoon/traefik-kop:0.23.10
     restart: unless-stopped
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     environment:
-      REDIS_ADDR: 192.168.1.50:6379
-      BIND_IP: 192.168.1.75
+      REDIS_ADDR: <redis-ip>:6379
+      BIND_IP: <node-ip>
       # Alternatively, derive from an interface (requires network_mode: host)
       # BIND_INTERFACE: eth0
 ```
+<!-- x-release-please-end -->
 
 Then add the usual labels to your target service:
 
@@ -264,18 +266,20 @@ so that traefik can reach it over the network.
 traefik-kop has the ability to target containers via namespace(s). Simply
 configure `kop` with a namespace:
 
+<!-- x-release-please-start-version -->
 ```yaml
 services:
   traefik-kop:
-    image: ghcr.io/baragoon/traefik-kop:0.23.10 # x-release-please-version
+    image: ghcr.io/baragoon/traefik-kop:0.23.10
     restart: unless-stopped
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     environment:
-      REDIS_ADDR: 192.168.1.50:6379
-      BIND_IP: 192.168.1.75
+      REDIS_ADDR: <redis-ip>:6379
+      BIND_IP: <node-ip>
       NAMESPACE: staging
 ```
+<!-- x-release-please-end -->
 
 Then add the `kop.namespace` label to your target services, along with the usual traefik labels:
 
@@ -330,16 +334,17 @@ services:
 
 becomes
 
+<!-- x-release-please-start-version -->
 ```yaml
 services:
   traefik-kop:
-    image: ghcr.io/baragoon/traefik-kop:0.23.10 # x-release-please-version
+    image: ghcr.io/baragoon/traefik-kop:0.23.10
     restart: unless-stopped
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     environment:
-      REDIS_ADDR: 192.168.1.50:6379
-      BIND_IP: 192.168.1.75
+      REDIS_ADDR: <redis-ip>:6379
+      BIND_IP: <node-ip>
       DOCKER_PREFIX: kop.public
 
   nginx:
@@ -348,6 +353,7 @@ services:
       - "kop.public.traefik.http.routers..."
       - "kop.public.traefik..."
 ```
+<!-- x-release-please-end -->
 
 ## Docker API
 
@@ -384,21 +390,23 @@ either a filename to read configuration from or an inline YAML document.
 
 For example:
 
+<!-- x-release-please-start-version -->
 ```yaml
 services:
   traefik-kop:
-    image: ghcr.io/baragoon/traefik-kop:0.23.10 # x-release-please-version
+    image: ghcr.io/baragoon/traefik-kop:0.23.10
     restart: unless-stopped
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     environment:
-      REDIS_ADDR: 172.28.183.97:6380
-      BIND_IP: 172.28.183.97
+      REDIS_ADDR: <redis-ip>:6380
+      BIND_IP: <node-ip>
       DOCKER_CONFIG: |
         ---
         docker:
           defaultRule: Host(`{{.Name}}.foo.example.com`)
 ```
+<!-- x-release-please-end -->
 
 ## Redis Sentinel
 
@@ -407,18 +415,20 @@ for high availability, you can configure `traefik-kop` to connect through
 Sentinel instead of directly to a Redis instance. This ensures `traefik-kop`
 always writes to the current master, even after a failover.
 
+<!-- x-release-please-start-version -->
 ```yaml
 services:
   traefik-kop:
-    image: ghcr.io/baragoon/traefik-kop:0.23.10 # x-release-please-version
+    image: ghcr.io/baragoon/traefik-kop:0.23.10
     restart: unless-stopped
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     environment:
       REDIS_SENTINEL_ADDRS: sentinel1:26379,sentinel2:26379,sentinel3:26379
       REDIS_SENTINEL_MASTER: mymaster
-      BIND_IP: 192.168.1.75
+      BIND_IP: <node-ip>
 ```
+<!-- x-release-please-end -->
 
 When Sentinel is configured, the `--redis-addr` flag is ignored.
 Both `--redis-sentinel-addrs` and `--redis-sentinel-master` must be provided
