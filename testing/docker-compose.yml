@@ -1,7 +1,7 @@
 services:
   # Redis for use in testing, if we don't have one available locally
   redis:
-    image: "redis:alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2"
+    image: "redis"
     restart: unless-stopped
     ports:
       - 6380:6379
@@ -113,7 +113,7 @@ services:
 
   # Basic nginx with a simple healthcheck
   nginx:
-    image: "nginx:alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8"
+    image: "nginx"
     restart: unless-stopped
     ports:
       - 8088:80
@@ -132,7 +132,7 @@ services:
 
   # Pihole to test a specific bug report
   pihole:
-    image: "pihole/pihole:latest@sha256:dfc42061ef48df869b8ac128ff7a5d4af021d113419ac1458995f100f870d026"
+    image: "pihole/pihole"
     restart: unless-stopped
     ports:
       - 8089:80
@@ -145,7 +145,7 @@ services:
       - "traefik.http.services.pihole.loadbalancer.server.port=8089"
 
   gitea:
-    image: gitea/gitea@sha256:619803f3608fee9d3689e7747343f09ca341230a0c32122740802609b097fa3d
+    image: gitea/gitea
     labels:
       traefik.enable: true
       # http
@@ -160,7 +160,7 @@ services:
       traefik.tcp.services.gitea-ssh.loadbalancer.server.port: 20022
 
   ephemeral:
-    image: "nginx:alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8"
+    image: "nginx"
     restart: "no"
     ports:
       - 80
@@ -174,7 +174,7 @@ services:
       # - "traefik.http.services.ephemeral.loadbalancer.server.port=8099"
 
   nginx_prefix:
-    image: "nginx:alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8"
+    image: "nginx"
     restart: unless-stopped
     ports:
       - 8090:80

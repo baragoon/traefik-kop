@@ -88,7 +88,7 @@ Then add the usual labels to your target service:
 ```yml
 services:
   nginx:
-    image: nginx:1.31.11-alpine3.24
+    image: nginx
     restart: unless-stopped
     ports:
       # The host port binding will automatically be picked up for use as the
@@ -233,7 +233,7 @@ if only a single port is bound. For example:
 ```yml
 services:
   nginx:
-    image: nginx:1.31.11-alpine3.24
+    image: nginx
     restart: unless-stopped
     ports:
       - '8088:80'
@@ -246,7 +246,7 @@ explicitly set the port binding via service label, like so:
 ```yaml
 services:
   nginx:
-    image: nginx:1.31.11-alpine3.24
+    image: nginx
     network_mode: host
     ports:
       - '8088:80'
@@ -286,7 +286,7 @@ Then add the `kop.namespace` label to your target services, along with the usual
 ```yaml
 services:
   nginx:
-    image: nginx:1.31.11-alpine3.24
+    image: nginx
     restart: unless-stopped
     ports:
       - '8088:80'
