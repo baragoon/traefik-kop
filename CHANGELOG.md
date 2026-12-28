@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.23.12](https://github.com/baragoon/traefik-kop/compare/v0.23.11...v0.23.12) (2026-12-28)
+
+
+### Miscellaneous Chores
+
+* **deps:** update gitea/gitea docker digest to 33bc0c9 ([438f2f8](https://github.com/baragoon/traefik-kop/commit/438f2f89833d20abfe8b4c26c6aaa66e3c66ca1b))
+
 ## [0.23.11](https://github.com/baragoon/traefik-kop/compare/v0.23.10...v0.23.11) (2026-12-28)
 
 
