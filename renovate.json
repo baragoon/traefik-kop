@@ -4,24 +4,6 @@
   "customManagers": [
     {
       "customType": "regex",
-      "managerFilePatterns": ["/^README\\.md$/"],
-      "matchStrings": [
-        "(?<depName>ghcr\\.io/baragoon/traefik-kop):(?<currentValue>\\d+\\.\\d+\\.\\d+)"
-      ],
-      "datasourceTemplate": "docker",
-      "versioningTemplate": "semver"
-    },
-    {
-      "customType": "regex",
-      "managerFilePatterns": ["/^README\\.md$/"],
-      "matchStrings": [
-        "image:\\s*['\"]?(?<depName>nginx):(?<currentValue>\\d+\\.\\d+\\.\\d+-alpine\\d+\\.\\d+)['\"]?"
-      ],
-      "datasourceTemplate": "docker",
-      "versioningTemplate": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)(?:\\.(?<patch>\\d+))?-alpine(?<build>\\d+)\\.(?<revision>\\d+)$"
-    },
-    {
-      "customType": "regex",
       "description": "Update Go version in GitHub workflows",
       "managerFilePatterns": ["/^\\.github/workflows/.+\\.ya?ml$/"],
       "matchStrings": [
@@ -48,14 +30,6 @@
     {
       "matchDepNames": ["go"],
       "groupName": "go toolchain"
-    },
-    {
-      "matchManagers": ["custom.regex"],
-      "matchPackageNames": ["ghcr.io/baragoon/traefik-kop"],
-      "pinDigests": false,
-      "automerge": true,
-      "automergeType": "branch",
-      "ignoreTests": true
     },
     {
       "matchManagers": ["custom.regex"],
