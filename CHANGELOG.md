@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.23.11](https://github.com/baragoon/traefik-kop/compare/v0.23.10...v0.23.11) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/urfave/cli/v3 to v3.17.1 ([#184](https://github.com/baragoon/traefik-kop/issues/184)) ([5b40a8e](https://github.com/baragoon/traefik-kop/commit/5b40a8e7674d45cd1d021781883ca86c9cee4767))
+
+
+### Miscellaneous Chores
+
+* **other:** pin trivy version on workflow and track with renovate ([830809f](https://github.com/baragoon/traefik-kop/commit/830809f912534362e7faedef794a0656099480aa))
+
 ## [0.23.10](https://github.com/baragoon/traefik-kop/compare/v0.23.9...v0.23.10) (2026-12-27)
 
 
@@ -13,7 +25,6 @@
 
 * add Scan Docker image with Trivy ([fa6daa4](https://github.com/baragoon/traefik-kop/commit/fa6daa42629b39615754bd3a8792b6ce3047d115))
 * **deps:** update dependency goreleaser/goreleaser to v2.20.7 ([#181](https://github.com/baragoon/traefik-kop/issues/181)) ([a592eb2](https://github.com/baragoon/traefik-kop/commit/a592eb2bd7791207a5d587e31b41efa5481eba27))
-* **deps:** update ghcr.io/baragoon/traefik-kop docker tag to v0.23.9 ([fd2cb30](https://github.com/baragoon/traefik-kop/commit/fd2cb30cbb3497f83706e6126ddb268315f5a0db))
 * **deps:** update pihole/pihole:latest docker digest to dfc4206 ([c04e31d](https://github.com/baragoon/traefik-kop/commit/c04e31d182259e68ca29f4eac6019d2d5160dcb5))
 * **deps:** update traefik:v3.8.3 docker digest to 1b619d8 ([3ae66f1](https://github.com/baragoon/traefik-kop/commit/3ae66f1dac6ab57ddde2efa757e93a04745b29b7))
 * **release:** add release-please configuration and manifest files ([8040fb5](https://github.com/baragoon/traefik-kop/commit/8040fb51071b169408bb05d70334434edd277f68))
