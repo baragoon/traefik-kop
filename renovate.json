@@ -43,13 +43,6 @@
       "ignoreTests": true
     },
     {
-      "matchManagers": ["docker-compose"],
-      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
-      "automerge": true,
-      "automergeType": "branch",
-      "ignoreTests": true
-    },
-    {
       "matchDatasources": ["go"],
       "matchPackageNames": ["github.com/containous/go-http-auth"],
       "enabled": false
