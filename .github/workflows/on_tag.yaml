@@ -13,6 +13,7 @@ permissions:
   contents: write
   issues: write
   packages: write
+  security-events: write
 
 env:
   REGISTRY: ghcr.io
@@ -21,9 +22,17 @@ env:
 jobs:
   tagged-release:
     name: Tagged Release
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     # runs-on: self-hosted
     runs-on: ubuntu-latest
     steps:
+      - name: Resolve image tag
+        id: version
+        env:
+          RAW_TAG: ${{ inputs.tag || github.ref_name }}
+        run: echo "version=${RAW_TAG#v}" >> "$GITHUB_OUTPUT"
+
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -91,28 +100,6 @@ jobs:
           version: 'v2.20.7'
           args: release --clean
 
-      # - name: Trigger Renovate rescan
-      #   if: success()
-      #   env:
-      #     GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      #     GH_REPO: ${{ github.repository }}
-      #   run: |
-      #     num=$(gh issue list --state open --search "Dependency Dashboard in:title" \
-      #           --json number --jq '.[0].number')
-      #     [ -z "$num" ] && { echo "No dashboard issue found"; exit 0; }
-      #     gh issue view "$num" --json body --jq .body > body.md
-      #     if grep -q -- '- \[x\] <!-- manual job -->' body.md; then
-      #       echo "Checkbox already ticked, a run is already requested"
-      #       exit 0
-      #     fi
-      #     if ! grep -q -- '- \[ \] <!-- manual job -->' body.md; then
-      #       echo "Manual job checkbox not found in issue #$num"
-      #       exit 1
-      #     fi
-      #     sed -i 's/- \[ \] <!-- manual job -->/- [x] <!-- manual job -->/' body.md
-      #     gh issue edit "$num" --body-file body.md
-      #     echo "Ticked manual job checkbox on issue #$num"
-
       # - name: Cleanup local docker images
       #   if: ${{ runner.environment == 'self-hosted' }}
       #   run: |
@@ -134,3 +121,11 @@ jobs:
           tags: "*-next-*"
           older-than: "30 days"
           delete-untagged: true
+
+  scan:
+    name: Scan published Docker image
+    needs: tagged-release
+    uses: ./.github/workflows/trivy-scan.yml
+    with:
+      tag: ${{ needs.tagged-release.outputs.version }}
+    secrets: inherit
