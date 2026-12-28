@@ -19,6 +19,9 @@
     "config:best-practices",
     ":semanticCommits"
   ],
+  "docker-compose": {
+    "enabled": false
+  },
   "osvVulnerabilityAlerts": true,
   "packageRules": [
     {

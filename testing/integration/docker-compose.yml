@@ -1,6 +1,6 @@
 services:
   redis:
-    image: redis:8.12-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
+    image: redis
     ports:
       - "127.0.0.1::6379"
     healthcheck:
@@ -10,7 +10,7 @@ services:
       retries: 60
 
   traefik:
-    image: traefik:v3.8.3@sha256:1b619d8d1a5b81c0669c88bb131d09e8fbf578f5105e6d4bc516121ef7db0a09
+    image: traefik
     command:
       - --api.insecure=true
       - --entrypoints.web.address=:80
@@ -26,7 +26,7 @@ services:
         condition: service_healthy
 
   whoami:
-    image: traefik/whoami:v1.12.0@sha256:c4717a8d1f0134a7444e24f881160e033991f23027c6c5a9a3f8fd22e70d1d44
+    image: traefik/whoami
     hostname: integration-whoami
     labels:
       traefik.http.routers.integration.rule: "Host(`integration.test`)"
