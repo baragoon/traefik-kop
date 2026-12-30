@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.23.12](https://github.com/baragoon/traefik-kop/compare/v0.23.11...v0.23.12) (2026-12-30)
+
+
+### Miscellaneous Chores
+
+* **deps:** update module go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc to v0.24.0 [security] ([#186](https://github.com/baragoon/traefik-kop/issues/186)) ([1f29445](https://github.com/baragoon/traefik-kop/commit/1f29445a439188c05a447f915116d99ff5458bb0))
+* **deps:** update module go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp to v0.24.0 [security] ([#187](https://github.com/baragoon/traefik-kop/issues/187)) ([53e8cd1](https://github.com/baragoon/traefik-kop/commit/53e8cd1e226020862c14b569f6b7f5633161139e))
+* **deps:** update module go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc to v1.48.0 [security] ([#188](https://github.com/baragoon/traefik-kop/issues/188)) ([5f6c569](https://github.com/baragoon/traefik-kop/commit/5f6c5696353a5e951e7cfd718b252cc35197f3d6))
+* **deps:** update module go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp to v1.48.0 [security] ([#189](https://github.com/baragoon/traefik-kop/issues/189)) ([79ff4cc](https://github.com/baragoon/traefik-kop/commit/79ff4cc06c0cad85208573b333f0edca059138a3))
+* **deps:** update module go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc to v1.48.0 [security] ([#191](https://github.com/baragoon/traefik-kop/issues/191)) ([bdf8bb5](https://github.com/baragoon/traefik-kop/commit/bdf8bb5a20e862ab5290b11567d451dd7ee88164))
+* **deps:** update module go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp to v1.48.0 [security] ([#192](https://github.com/baragoon/traefik-kop/issues/192)) ([994e85b](https://github.com/baragoon/traefik-kop/commit/994e85ba7e645f1ddc30787cbe53f4ac443c59ba))
+
 ## [0.23.11](https://github.com/baragoon/traefik-kop/compare/v0.23.10...v0.23.11) (2026-12-28)
 
 
