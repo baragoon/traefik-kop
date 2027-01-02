@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.23.13](https://github.com/baragoon/traefik-kop/compare/v0.23.12...v0.23.13) (2027-01-02)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/rs/zerolog to v1.36.0 ([#194](https://github.com/baragoon/traefik-kop/issues/194)) ([1ec3cfa](https://github.com/baragoon/traefik-kop/commit/1ec3cfa010b29760eccf88593d1894a83a580e70))
+
 ## [0.23.12](https://github.com/baragoon/traefik-kop/compare/v0.23.11...v0.23.12) (2026-12-30)
 
 
